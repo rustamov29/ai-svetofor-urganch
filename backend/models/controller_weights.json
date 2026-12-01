@@ -1,0 +1,58 @@
+{
+  "version": "v2026.12.01-2341",
+  "trained_at": "2026-12-01T23:41:54",
+  "method": "Cross-Entropy Method (simulyatsiyada o'z-o'zini o'qitish)",
+  "weights": {
+    "w_queue": 1.0,
+    "w_wait": 0.2771,
+    "w_approach": 0.273,
+    "w_pred": 0.192,
+    "w_block": 0.0,
+    "w_ped": 0.6668,
+    "w_pedwait": 1.8988,
+    "w_scramble": 0.8,
+    "hyst": 0.4764,
+    "margin": 4.62,
+    "min_press": 15.6245,
+    "gap": 4.2018,
+    "w_forecast": 2.0
+  },
+  "curve": [
+    {
+      "iter": 0,
+      "best": 68.43,
+      "mean": 68.43
+    },
+    {
+      "iter": 1,
+      "best": 68.43,
+      "mean": 73.9
+    },
+    {
+      "iter": 2,
+      "best": 58.83,
+      "mean": 67.06
+    },
+    {
+      "iter": 3,
+      "best": 58.83,
+      "mean": 68.39
+    },
+    {
+      "iter": 4,
+      "best": 58.83,
+      "mean": 62.72
+    },
+    {
+      "iter": 5,
+      "best": 58.83,
+      "mean": 67.63
+    },
+    {
+      "iter": 6,
+      "best": 58.83,
+      "mean": 74.93
+    }
+  ],
+  "objective": 58.83
+}

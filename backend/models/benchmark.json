@@ -1,0 +1,133 @@
+{
+  "scenarios": [
+    {
+      "scenario": "Ertalabki cho'qqi (08:00)",
+      "oddiy": {
+        "delay": 88.6,
+        "ped_wait": 17.4,
+        "trips": 1178
+      },
+      "ai_qolda": {
+        "delay": 64.0,
+        "ped_wait": 8.2,
+        "trips": 1208
+      },
+      "ai": {
+        "delay": 51.3,
+        "ped_wait": 8.7,
+        "trips": 1213
+      },
+      "improvement": 42.1
+    },
+    {
+      "scenario": "Tushlik (13:00)",
+      "oddiy": {
+        "delay": 56.8,
+        "ped_wait": 18.4,
+        "trips": 817
+      },
+      "ai_qolda": {
+        "delay": 33.8,
+        "ped_wait": 7.2,
+        "trips": 826
+      },
+      "ai": {
+        "delay": 29.6,
+        "ped_wait": 7.4,
+        "trips": 832
+      },
+      "improvement": 47.9
+    },
+    {
+      "scenario": "Kechki tirbandlik (18:00)",
+      "oddiy": {
+        "delay": 146.2,
+        "ped_wait": 18.1,
+        "trips": 1339
+      },
+      "ai_qolda": {
+        "delay": 140.9,
+        "ped_wait": 8.4,
+        "trips": 1388
+      },
+      "ai": {
+        "delay": 118.3,
+        "ped_wait": 9.5,
+        "trips": 1416
+      },
+      "improvement": 19.1
+    },
+    {
+      "scenario": "Yomg'irli ertalab",
+      "oddiy": {
+        "delay": 119.4,
+        "ped_wait": 19.3,
+        "trips": 1090
+      },
+      "ai_qolda": {
+        "delay": 114.4,
+        "ped_wait": 10.4,
+        "trips": 1096
+      },
+      "ai": {
+        "delay": 93.0,
+        "ped_wait": 10.7,
+        "trips": 1121
+      },
+      "improvement": 22.1
+    }
+  ],
+  "emergency": [
+    {
+      "from": "TW1",
+      "to": "TE1",
+      "fixed": 74.0,
+      "ai": 40.5
+    },
+    {
+      "from": "TS2",
+      "to": "TN2",
+      "fixed": 35.5,
+      "ai": 35.5
+    },
+    {
+      "from": "TE0",
+      "to": "TW0",
+      "fixed": 68.5,
+      "ai": 31.5
+    },
+    {
+      "from": "TW0",
+      "to": "TE0",
+      "fixed": 113.0,
+      "ai": 35.0
+    },
+    {
+      "from": "TN1",
+      "to": "TS1",
+      "fixed": 30.5,
+      "ai": 30.5
+    },
+    {
+      "from": "TW1",
+      "to": "TE1",
+      "fixed": 38.5,
+      "ai": 31.0
+    },
+    {
+      "from": "TW2",
+      "to": "TE2",
+      "fixed": 65.5,
+      "ai": 46.0
+    },
+    {
+      "from": "TN2",
+      "to": "TS2",
+      "fixed": 80.0,
+      "ai": 37.0
+    }
+  ],
+  "emergency_improvement": 43.2,
+  "avg_improvement": 32.8,
+  "measured_at": "2026-12-01T23:42:24"
+}

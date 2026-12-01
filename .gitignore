@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+backend/data/*.db
+backend/data/*.db-wal
+backend/data/*.db-shm
+.claude/
+.DS_Store
+Thumbs.db
