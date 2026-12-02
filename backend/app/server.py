@@ -19,7 +19,7 @@ from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import analytics, history
-from .config import BENCHMARK_PATH, DEFAULT_ADMIN_PIN, FRONTEND_DIST, START_HOUR, WEIGHTS_PATH
+from .config import BENCHMARK_PATH, DEFAULT_ADMIN_PIN, FRONTEND_DIST, WEIGHTS_PATH, uz_now
 from .db import DB, TABLES
 from .network import NET
 from .shadow import run_shadow
@@ -116,7 +116,8 @@ def load_forecast(sim: Sim) -> None:
 
 
 def new_sim() -> Sim:
-    sim = Sim(seed=int(time.time()) % 100000, mode="ai", day=date.today().toordinal(), tod=START_HOUR * 3600)
+    day, tod = uz_now()
+    sim = Sim(seed=int(time.time()) % 100000, mode="ai", day=day, tod=tod)
     apply_settings(sim)
     load_forecast(sim)
     sim.hooks = {"trip": on_trip, "hour": on_hour, "day_end": on_day_end, "decision": on_decision}
@@ -208,7 +209,7 @@ def start_fast_day(sim: Sim) -> str:
 def finish_fast_day(sim: Sim) -> None:
     S.fast_day = False
     clear_network(sim)
-    sim.tod = START_HOUR * 3600
+    sim.day, sim.tod = uz_now()  # kun almashganda soat statistikasi allaqachon yozilgan
     sim.cur_hour = int(sim.tod // 3600)
     load_forecast(sim)
 
@@ -346,6 +347,12 @@ async def sim_loop() -> None:
                         acc_fast -= 1.0
                 else:
                     acc_fast = 0.0
+                    if S.speed == 1.0:
+                        # ×1 tezlikda soat O'zbekiston vaqtiga bog'langan (pauza yoki tezlatishdan keyin qaytadi)
+                        day, tod = uz_now()
+                        if abs((day - sim.day) * 86400.0 + tod - sim.tod) > 5.0:
+                            sim.set_clock(day, tod)
+                            acc = 0.0
                     acc += min(real, 0.25) * S.speed
                     n = 0
                     while acc >= 0.5 and n < 60:
@@ -370,6 +377,9 @@ async def sim_loop() -> None:
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     S.db = DB()
+    # Tezkor Cloudflare tunnel manzili har safar yangilanadi — eskisi QR'da qolib ketmasin
+    if "trycloudflare.com" in S.db.settings().get("public_url", ""):
+        S.db.set_setting("public_url", "")
     if not S.db.one("SELECT 1 AS x FROM hourly_stats WHERE source='sintetik' LIMIT 1"):
         print("Sintetik tarix yaratilmoqda (90 kun)...")
         history.generate(S.db)

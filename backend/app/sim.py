@@ -169,6 +169,15 @@ class Sim:
         m = int(self.tod // 60)
         return f"{m // 60:02d}:{m % 60:02d}"
 
+    def set_clock(self, day: int, tod: float) -> None:
+        """Soatni boshqa vaqtga ko'chiradi (masalan, haqiqiy O'zbekiston vaqtiga)."""
+        if day != self.day or int(tod // 3600) != self.cur_hour:
+            self._flush_hour()
+        if day > self.day and (hook := self.hooks.get("day_end")):
+            hook(self, self.day)
+        self.day, self.tod = day, tod
+        self.cur_hour = int(tod // 3600)
+
     def forecast_ratio(self, inter: int) -> float:
         return self.forecast.get((inter, int(self.tod // 3600)), 0.5)
 

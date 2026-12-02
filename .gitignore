@@ -6,5 +6,7 @@ backend/data/*.db
 backend/data/*.db-wal
 backend/data/*.db-shm
 .claude/
+taqdimot/_blob/
+taqdimot/preview.html
 .DS_Store
 Thumbs.db

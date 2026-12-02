@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <title>AI svetofor</title>
+  <rect x="16" y="4" width="64" height="112" rx="28" fill="#141414" stroke="#D4F25A" stroke-width="3"/>
+  <circle cx="48" cy="30" r="13" fill="#E5484D"/>
+  <circle cx="48" cy="60" r="13" fill="#F4B740"/>
+  <circle cx="48" cy="90" r="15" fill="#D4F25A"/>
+  <path d="M41 86 L55 86 L48 97 Z" fill="none" stroke="#1A1F00" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="41" cy="86" r="3.2" fill="#1A1F00"/>
+  <circle cx="55" cy="86" r="3.2" fill="#1A1F00"/>
+  <circle cx="48" cy="97" r="3.2" fill="#1A1F00"/>
+  <path d="M90 78 A14 14 0 0 1 90 102" fill="none" stroke="#D4F25A" stroke-width="4" stroke-linecap="round"/>
+  <path d="M100 70 A24 24 0 0 1 100 110" fill="none" stroke="#D4F25A" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+</svg>

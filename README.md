@@ -77,14 +77,11 @@ set ADMIN_PIN=yangi_pin
 ## 📱 Telefonlar QR orqali qanday ulanadi
 
 1. **Bitta Wi-Fi tarmog'ida bo'lsa** — QR avtomatik ravishda noutbukning lokal manziliga (`http://192.168.x.x:8000/join`) ishora qiladi. Windows Firewall 8000-portni so'rasa, ruxsat bering.
-2. **Internet orqali (tavsiya etiladi)** — Cloudflare'ning bepul tunneli:
-   - `cloudflared` dasturini Cloudflare'ning rasmiy saytidan yuklab oling;
-   - quyidagi buyruqni ishga tushiring:
-     ```bash
-     cloudflared tunnel --url http://localhost:8000
-     ```
-   - u bergan `https://....trycloudflare.com` manzilni katta ekranda oching. QR shu manzilni o'zi ishlatadi.
-   - Yoki manzilni **Boshqaruv paneli → Sozlamalar → Ommaviy manzil** maydoniga yozing.
+2. **Internet orqali (tavsiya etiladi)** — istalgan tarmoqdan, mobil internetdan ham:
+   - `start.bat` o'rniga **`start_internet.bat`** ni ikki marta bosing. U serverni va Cloudflare'ning bepul tunnelini birga ishga tushiradi;
+   - tunnel bergan `https://....trycloudflare.com` manzil oynada chiqadi va **Ommaviy manzil** sozlamasiga o'zi yoziladi — QR shu manzilni ko'rsatadi, katta ekranni `localhost` orqali ochsangiz ham;
+   - manzil har ishga tushirishda yangilanadi; noutbuk yoqiq va internetga ulangan bo'lishi kerak;
+   - `cloudflared` o'rnatilmagan bo'lsa: `winget install Cloudflare.cloudflared`.
 3. Zaxira variant: telefondan mobil hotspot yoqib, noutbukni unga ulash.
 
 ---

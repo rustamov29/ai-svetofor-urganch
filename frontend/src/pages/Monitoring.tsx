@@ -1,8 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import L from "leaflet";
 import { Link } from "react-router-dom";
+import { ArrowRight, ArrowUpRight, Car, Footprints, MessageCircleQuestion, MousePointerClick, Radio, ScrollText, Timer } from "lucide-react";
 import { fmtN, Meta, PHASE_UZ, Snapshot, useLive, useMeta } from "../api";
-import { ExplainPanel, Feed, Kpi } from "../components";
+import { Empty, ExplainPanel, Feed, Kpi, PageHeader } from "../components";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const PH_COLOR: Record<string, string> = { NS: "#6E56F5", EW: "#D4F25A", PED: "#F47A2C" };
 
@@ -31,7 +36,7 @@ function congestion(meta: Meta, s: Snapshot) {
   return { q, segs };
 }
 
-function MapCard({ meta, s, selected, onSelect }: { meta: Meta; s: Snapshot | null; selected: string | null; onSelect: (c: string) => void }) {
+function MapView({ meta, s, selected, onSelect }: { meta: Meta; s: Snapshot | null; selected: string | null; onSelect: (c: string) => void }) {
   const div = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
   const markers = useRef<Record<string, L.Marker>>({});
@@ -45,7 +50,9 @@ function MapCard({ meta, s, selected, onSelect }: { meta: Meta; s: Snapshot | nu
     map.current = m;
     const fit = L.latLngBounds(inters.map((n) => [n.lat, n.lon] as [number, number]));
     m.fitBounds(fit.pad(0.25));
-    return () => { m.remove(); map.current = null; markers.current = {}; lines.current = []; };
+    const ro = new ResizeObserver(() => m.invalidateSize());
+    ro.observe(div.current!);
+    return () => { ro.disconnect(); m.remove(); map.current = null; markers.current = {}; lines.current = []; };
   }, [inters]);
   useEffect(() => {
     const m = map.current;
@@ -72,7 +79,15 @@ function MapCard({ meta, s, selected, onSelect }: { meta: Meta; s: Snapshot | nu
       } else markers.current[n.code].setIcon(icon);
     });
   }, [s, meta, inters, selected, onSelect]);
-  return <div ref={div} className="map" />;
+  return <div ref={div} className="z-0 h-full min-h-[380px] w-full overflow-hidden rounded-[22px]" />;
+}
+
+function LegendDot({ color, children }: { color: string; children: React.ReactNode }) {
+  return (
+    <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+      <i className="block h-1.5 w-4 rounded-full" style={{ background: color }} />{children}
+    </span>
+  );
 }
 
 export default function Monitoring() {
@@ -81,40 +96,74 @@ export default function Monitoring() {
   const [sel, setSel] = useState<string | null>("B2");
   const k = s?.kpi;
   const bench = meta?.model?.benchmark;
+  const selPhase = sel && meta ? s?.sig?.[meta.nodes.find((n) => n.code === sel)?.idx ?? 0]?.[0] : null;
   return (
-    <div className="grid g-12">
-      <div className="card s-12" style={{ padding: "26px 28px" }}>
-        <div className="row between">
-          <div>
-            <span className="tag">Urganch markazi · 9 ta chorraha · real vaqt</span>
-            <h1 style={{ marginTop: 10 }}>Aqlli svetoforlar <span className="m">o'zi o'ylaydi,</span> qo'shnisi bilan gaplashadi</h1>
-          </div>
-          <div className="row">
-            <Link className="btn primary big" to="/simulyatsiya">Simulyatsiyani ochish →</Link>
-            <Link className="btn big" to="/tahlil">AI tahlil ↗</Link>
-          </div>
-        </div>
+    <div className="grid grid-cols-12 gap-3.5">
+      <div className="col-span-12">
+        <PageHeader
+          eyebrow={<><span className="size-1.5 animate-pulse2 rounded-full bg-lime-ink" /> Urganch markazi · 9 ta chorraha · jonli</>}
+          title="Aqlli svetoforlar"
+          muted="o'zi o'ylaydi, qo'shnisi bilan gaplashadi"
+          actions={
+            <>
+              <Button asChild size="lg"><Link to="/simulyatsiya">Simulyatsiyani ochish <ArrowRight /></Link></Button>
+              <Button asChild size="lg" variant="secondary"><Link to="/tahlil">AI tahlil <ArrowUpRight /></Link></Button>
+            </>
+          }
+        />
       </div>
-      <div className="s-3"><Kpi label="Hozir yo'lda" value={fmtN(k?.vehicles)} unit="mashina" sub={`${k?.stopped ?? 0} tasi to'xtab turibdi · o'rtacha ${k?.avg_speed ?? 0} km/soat`} icon="🚗" /></div>
-      <div className="s-3"><Kpi tone="lime" label="O'rtacha kechikish (15 daq)" value={k?.avg_delay ?? "—"} unit="s" sub={bench ? `AI oddiy svetofordan o'rtacha ${bench.avg_improvement}% yaxshi (o'lchangan)` : "safar boshiga"} icon="⏱" /></div>
-      <div className="s-3"><Kpi label="Piyodalar" value={k?.peds ?? 0} unit="kishi" sub={`${k?.peds_wait ?? 0} tasi kutmoqda`} icon="🚶" /></div>
-      <div className="s-3"><Kpi tone={k?.emergencies ? "orange" : "violet"} label="Maxsus xizmatlar / kamera xabarlari" value={`${k?.emergencies ?? 0} / ${fmtN(k?.messages)}`} sub="yo'lda · chorrahalar orasida yuborilgan" icon="📡" /></div>
 
-      <div className="card s-8">
-        <div className="card-head">
-          <div><h3>Urganch xaritasi</h3><div className="tiny muted">Chorrahani bosing — AI nega shu qarorni qilganini ko'rasiz. Chiziq rangi: yashil — erkin, to'q sariq — navbat, qizil — tirbandlik.</div></div>
-          <div className="row"><span className="tag violet">↕ shimol–janub</span><span className="tag lime">↔ sharq–g'arb</span><span className="tag orange">🚶 piyoda</span></div>
+      <Kpi className="col-span-12 sm:col-span-6 lg:col-span-3" label="Hozir yo'lda" value={fmtN(k?.vehicles)} unit="mashina"
+        sub={`${k?.stopped ?? 0} tasi to'xtab turibdi · o'rtacha ${k?.avg_speed ?? 0} km/soat`} icon={<Car />} />
+      <Kpi className="col-span-12 sm:col-span-6 lg:col-span-3" tone="lime" label="O'rtacha kechikish (15 daq)" value={k?.avg_delay ?? "—"} unit="s"
+        sub={bench ? `AI oddiy svetofordan o'rtacha ${bench.avg_improvement}% yaxshi (simulyatsiyada o'lchangan)` : "safar boshiga"} icon={<Timer />} />
+      <Kpi className="col-span-12 sm:col-span-6 lg:col-span-3" label="Piyodalar" value={k?.peds ?? 0} unit="kishi"
+        sub={`${k?.peds_wait ?? 0} tasi kutmoqda`} icon={<Footprints />} />
+      <Kpi className="col-span-12 sm:col-span-6 lg:col-span-3" tone={k?.emergencies ? "orange" : "violet"} label="Maxsus xizmatlar / kamera xabarlari"
+        value={`${k?.emergencies ?? 0} / ${fmtN(k?.messages)}`} sub="yo'lda · chorrahalar orasida yuborilgan" icon={<Radio />} />
+
+      <Card className="col-span-12 flex flex-col lg:col-span-8 lg:h-[700px]">
+        <CardHeader className="items-start">
+          <div className="min-w-0">
+            <CardTitle>Urganch xaritasi</CardTitle>
+            <CardDescription className="mt-1 flex items-center gap-1.5"><MousePointerClick className="size-3.5" /> Chorrahani bosing — AI nega shu qarorni qilganini ko'rasiz</CardDescription>
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            <Badge variant="violet">↕ shimol–janub</Badge>
+            <Badge variant="lime">↔ sharq–g'arb</Badge>
+            <Badge variant="orange"><Footprints /> piyoda</Badge>
+          </div>
+        </CardHeader>
+        <div className="min-h-0 flex-1">
+          {meta ? <MapView meta={meta} s={s} selected={sel} onSelect={setSel} /> : <Skeleton className="h-full min-h-[380px] rounded-[22px]" />}
         </div>
-        {meta ? <MapCard meta={meta} s={s} selected={sel} onSelect={setSel} /> : <div className="map" />}
-      </div>
-      <div className="card s-4">
-        <div className="card-head"><span className="tag lime">💬 Nega yashil?</span>{sel && <span className="tag">{PHASE_UZ[s?.sig?.[meta?.nodes.find((n) => n.code === sel)?.idx ?? 0]?.[0] ?? "NS"]}</span>}</div>
-        {sel ? <ExplainPanel code={sel} /> : <div className="muted">Xaritadan chorraha tanlang.</div>}
-      </div>
-      <div className="card s-12">
-        <div className="card-head"><h3>AI qarorlar lentasi</h3><span className="tiny muted">har bir qaror o'zbek tilida tushuntiriladi</span></div>
-        <Feed items={s?.feed || []} />
-      </div>
+        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+          <LegendDot color="#7BC043">erkin</LegendDot>
+          <LegendDot color="#F47A2C">navbat bor</LegendDot>
+          <LegendDot color="#E5484D">tirbandlik</LegendDot>
+          <span className="text-xs text-muted-foreground">· belgidagi raqam — chorrahada to'xtab turgan mashinalar</span>
+        </div>
+      </Card>
+
+      <Card className="col-span-12 flex flex-col lg:col-span-4 lg:h-[700px]">
+        <CardHeader>
+          <Badge variant="lime" className="px-3 py-1.5 text-[13px]"><MessageCircleQuestion /> Nega yashil?</Badge>
+          {selPhase && <Badge>{PHASE_UZ[selPhase]}</Badge>}
+        </CardHeader>
+        <div className="-mr-2 min-h-0 flex-1 overflow-y-auto pr-2 scrollbar-thin">
+          {sel ? <ExplainPanel code={sel} /> : <Empty icon={<MousePointerClick />}>Xaritadan chorraha tanlang.</Empty>}
+        </div>
+      </Card>
+
+      <Card className="col-span-12">
+        <CardHeader>
+          <CardTitle><ScrollText className="size-[18px]" /> AI qarorlar lentasi</CardTitle>
+          <CardDescription>har bir qaror o'zbek tilida tushuntiriladi · oxirgi 8 tasi</CardDescription>
+        </CardHeader>
+        <div className="[&>div]:grid [&>div]:gap-2.5 md:[&>div]:grid-cols-2">
+          <Feed items={(s?.feed || []).slice(0, 8)} />
+        </div>
+      </Card>
     </div>
   );
 }

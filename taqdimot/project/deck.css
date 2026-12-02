@@ -1,0 +1,90 @@
+/* AI svetofor — bento uslubi: och fon, lime / orange / violet aksentlar */
+section {
+  padding: 128px 128px 160px;
+  background: #F2F2F0;
+  color: #141414;
+  font-family: 'Onest', Arial, sans-serif;
+  counter-increment: page;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+section.dark { background: #141414; color: #F2F2F0; }
+section.lime { background: #D4F25A; color: #1A1F00; }
+
+h1 { font-size: 120px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.0; }
+h2 { font-size: 72px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
+h3 { font-size: 32px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; }
+p { font-size: 32px; line-height: 1.35; }
+
+.lead { font-size: 44px; line-height: 1.25; font-weight: 500; letter-spacing: -0.015em; }
+.soft { color: #5E5E5B; }
+section.dark .soft { color: #B4B4AE; }
+.head-muted { color: #8A8A85; }
+section.dark .head-muted { color: #8E8E88; }
+
+/* teglar (pill) */
+.pill { font-size: 24px; font-weight: 600; padding: 10px 22px; border-radius: 999px; background: #E3E3E0; color: #141414; align-self: flex-start; }
+.pill.lime { background: #D4F25A; color: #1A1F00; }
+.pill.ink { background: #141414; color: #F2F2F0; }
+.pill.violet { background: #6E56F5; color: #FBFBF8; }
+.pill.orange { background: #F47A2C; color: #141414; }
+section.dark .pill { background: #2A2A2A; color: #E8E8E4; }
+section.dark .pill.lime { background: #D4F25A; color: #1A1F00; }
+
+/* bento kartochkalar */
+.row { display: flex; gap: 24px; }
+.col { display: flex; flex-direction: column; gap: 24px; }
+.grow { flex: 1; }
+.card { background: #FBFBF8; border-radius: 32px; padding: 40px; display: flex; flex-direction: column; gap: 16px; }
+.card.ink { background: #141414; color: #F2F2F0; }
+.card.lime { background: #D4F25A; color: #1A1F00; }
+.card.orange { background: #F47A2C; color: #141414; }
+.card.violet { background: #6E56F5; color: #FBFBF8; }
+.card.soft-card { background: #E9E9E7; }
+section.dark .card { background: #1F1F1F; color: #F2F2F0; }
+section.dark .card.lime { background: #D4F25A; color: #1A1F00; }
+.card .txt { font-size: 24px; line-height: 1.45; }
+.card .note { font-size: 24px; line-height: 1.4; font-weight: 600; }
+.card.lime .idx { color: #1A1F00; }
+.lst { font-size: 32px; line-height: 1.35; padding-left: 40px; }
+.lst li { margin: 0 0 14px; }
+.src { font-size: 24px; color: #6B6B66; }
+section.dark .src { color: #8E8E88; }
+.flow { display: flex; align-items: center; gap: 16px; }
+.flow .step { font-size: 24px; font-weight: 600; padding: 14px 24px; border-radius: 999px; background: #E3E3E0; color: #141414; }
+.flow .step.lime { background: #D4F25A; color: #1A1F00; }
+.flow .step.ink { background: #141414; color: #F2F2F0; }
+.card.ink .note, .card.violet .note { color: #D9D9D4; }
+.card.orange .note, .card.lime .note { color: #2A2A10; }
+.card .ic { width: 56px; height: 56px; color: #141414; }
+.card.ink .ic, .card.violet .ic { color: #D4F25A; }
+
+/* katta raqamlar */
+.kpi { font-size: 120px; font-weight: 700; letter-spacing: -0.045em; line-height: 0.95; }
+.kpi-m { font-size: 72px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.0; }
+.idx { font-size: 72px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: #6E56F5; }
+.card.ink .idx { color: #D4F25A; }
+
+/* jadval */
+table.t { font-size: 32px; color: #141414; width: 100%; }
+table.t tr.head { background: #E3E3E0; }
+
+/* rasmlar */
+.shot { border-radius: 28px; background: #141414; }
+.shot-light { border-radius: 28px; background: #FBFBF8; }
+
+/* pastki qator: logo, nom, sahifa raqami */
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; height: 36px; display: flex; align-items: center; justify-content: space-between; }
+section.cover { padding: 128px; justify-content: center; }
+.foot-brand { display: flex; align-items: center; gap: 14px; }
+.foot-txt { font-size: 24px; font-weight: 600; color: #5E5E5B; }
+section.dark .foot-txt { color: #9A9A94; }
+section.lime .foot-txt { color: #3A4410; }
+.pnum::after { content: counter(page); }
+
+/* harakat: kartochkalar kelib tushadi */
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.rise { animation: rise 600ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 110ms); }
+.fade { animation: fade 700ms ease both; animation-delay: calc(var(--i) * 110ms); }

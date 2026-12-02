@@ -1,0 +1,19 @@
+{
+  "v": 5,
+  "createdOnFiles": {"v": 1, "at": "2026-12-01T19:10:00Z"},
+  "lists": "css",
+  "format": {"v": 1, "shared": ["project/deck.css"]},
+  "title": "AI svetofor — Urganch",
+  "cover": "cover",
+  "order": ["cover", "muammo", "bosliq", "miya", "dunyo", "qanday", "suhbat", "inson", "natija", "sayt", "oyin", "tahlil", "joriy", "mezon", "rahmat"],
+  "sections": {
+    "s1": {"description": "Muammo: svetoforlar qat’iy jadval bilan ishlaydi, Toshkentdagi tizimda esa “miya” hali yo’q.", "start": "cover"},
+    "s2": {"description": "Yechim: dunyoda isbotlangan texnologiya, uch qatlamli AI va kameralar suhbati.", "start": "miya"},
+    "s3": {"description": "Natija: o’lchangan foyda, ishlaydigan sayt, zal o’ynaydigan simulyatsiya va AI tahlil.", "start": "natija"},
+    "s4": {"description": "Joriy etish yo’li, hakamlik mezonlari bo’yicha javob va yakun.", "start": "joriy"}
+  },
+  "faces": {
+    "onest": {"family": "Onest", "href": "https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap"}
+  },
+  "designSystems": []
+}
