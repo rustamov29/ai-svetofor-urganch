@@ -391,7 +391,7 @@ async def lifespan(app: FastAPI):
     except (OSError, NotImplementedError):
         S.pool = None
     task = asyncio.create_task(sim_loop())
-    print("AI svetofor tayyor. Sayt: http://localhost:8000  |  Telefonlar uchun:", ", ".join(lan_urls()))
+    print("Aqlli svetofor tayyor. Sayt: http://localhost:8000  |  Telefonlar uchun:", ", ".join(lan_urls()))
     yield
     task.cancel()
     S.db.commit()
@@ -399,7 +399,7 @@ async def lifespan(app: FastAPI):
         S.pool.shutdown(wait=False, cancel_futures=True)
 
 
-app = FastAPI(title="AI svetofor — Urganch", lifespan=lifespan)
+app = FastAPI(title="Aqlli svetofor — Urganch", lifespan=lifespan)
 # Sayt boshqa domenda bo'lsa (masalan Vercel), brauzer API'ga murojaat qila olsin.
 # ALLOWED_ORIGINS="https://ai-svetofor.vercel.app" kabi vergul bilan; bo'sh bo'lsa — hammaga ruxsat.
 app.add_middleware(

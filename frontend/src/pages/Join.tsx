@@ -64,7 +64,7 @@ function Form({ meta, onJoined, show }: { meta: Meta; onJoined: (t: string) => v
       <Card tone="lime" className="p-6">
         <div className="flex items-center gap-2.5">
           <Logo className="size-9 rounded-xl" />
-          <span className="text-sm font-semibold">AI svetofor · Urganch</span>
+          <span className="text-sm font-semibold">Aqlli svetofor · Urganch</span>
         </div>
         <h1 className="mt-5 text-[32px] font-bold leading-[1.05] tracking-[-0.03em]">Mashinangizni yo'lga chiqaring</h1>
         <p className="mt-2.5 text-[15px] leading-relaxed text-lime-ink/80">
@@ -131,12 +131,12 @@ async function shareCard(p: any) {
   const g = c.getContext("2d")!;
   g.fillStyle = "#111"; g.fillRect(0, 0, 1080, 1350);
   g.fillStyle = "#D4F25A"; g.beginPath(); g.arc(940, 160, 260, 0, Math.PI * 2); g.fill();
-  g.fillStyle = "#111"; g.font = "600 44px Onest, sans-serif"; g.fillText("🚦 AI svetofor", 760, 150);
+  g.fillStyle = "#111"; g.font = "600 44px Onest, sans-serif"; g.textAlign = "right"; g.fillText("🚦 Aqlli svetofor", 1030, 150); g.textAlign = "left";
   g.fillStyle = "#fff"; g.font = "600 54px Onest, sans-serif"; g.fillText(p.name || "Mehmon", 80, 420);
   g.fillStyle = "#9a9a9a"; g.font = "500 36px Onest, sans-serif";
   g.fillText(`${p.from_name} → ${p.to_name}`.slice(0, 48), 80, 480);
   g.fillStyle = "#D4F25A"; g.font = "700 220px Onest, sans-serif"; g.fillText(fmtS(p.travel), 70, 760);
-  g.fillStyle = "#fff"; g.font = "500 40px Onest, sans-serif"; g.fillText("AI svetofor bilan safar vaqti", 80, 830);
+  g.fillStyle = "#fff"; g.font = "500 40px Onest, sans-serif"; g.fillText("Aqlli svetofor bilan safar vaqti", 80, 830);
   if (p.fixed) {
     g.fillStyle = "#9a9a9a"; g.fillText(`Oddiy svetofor bilan: ${fmtS(p.fixed)}`, 80, 920);
     if (p.saved > 0) {
@@ -148,7 +148,7 @@ async function shareCard(p: any) {
   const blob: Blob = await new Promise((r) => c.toBlob((b) => r(b!), "image/png"));
   const file = new File([blob], "ai-svetofor-natija.png", { type: "image/png" });
   const nav: any = navigator;
-  if (nav.canShare && nav.canShare({ files: [file] })) { await nav.share({ files: [file], title: "AI svetofor natijam" }); return; }
+  if (nav.canShare && nav.canShare({ files: [file] })) { await nav.share({ files: [file], title: "Aqlli svetofor natijam" }); return; }
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
 }
@@ -188,7 +188,7 @@ function Driving({ meta, token, onReset, show }: { meta: Meta; token: string; on
           <Badge variant="lime" className="relative"><Flag /> Manzilga yetib keldingiz</Badge>
           <div className="relative mt-5 text-sm text-white/60">{p.name} · {p.from_name} → {p.to_name}</div>
           <div className="tabular relative mt-2 text-[68px] font-semibold leading-none tracking-[-0.04em] text-lime">{fmtS(p.travel)}</div>
-          <div className="mt-1.5 text-[15px]">AI svetofor bilan safar vaqti</div>
+          <div className="mt-1.5 text-[15px]">Aqlli svetofor bilan safar vaqti</div>
           <Separator className="my-5 bg-white/10" />
           {p.fixed ? (
             <>

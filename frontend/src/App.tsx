@@ -36,7 +36,7 @@ function TopBar() {
       <NavLink to="/" className="flex items-center gap-2.5 no-underline">
         <Logo />
         <span className="leading-tight">
-          <span className="block text-lg font-bold tracking-tight">AI svetofor</span>
+          <span className="block text-lg font-bold tracking-tight">Aqlli svetofor</span>
           <span className="block text-xs text-muted-foreground">Urganch · aqlli chorrahalar</span>
         </span>
       </NavLink>

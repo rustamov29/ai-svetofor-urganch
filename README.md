@@ -1,4 +1,4 @@
-# 🚦 AI svetofor — Urganch
+# 🚦 Aqlli svetofor — Urganch
 
 **AKHU Hackathon 2026 · Smart City yo'nalishi**
 
