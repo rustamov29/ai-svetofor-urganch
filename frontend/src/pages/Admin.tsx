@@ -5,7 +5,7 @@ import {
   ShieldCheck, SlidersHorizontal, Smartphone, Table2, Timer, TrafficCone, Users, UserX,
   type LucideIcon,
 } from "lucide-react";
-import { api, fmtN } from "../api";
+import { api, API_BASE, fmtN } from "../api";
 import { Empty, Kpi, PageHeader, useToast } from "../components";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
@@ -399,7 +399,7 @@ function Tables({ pin }: { pin: string }) {
           </CardDescription>
         </div>
         <Button asChild>
-          <a href={`/api/admin/export/${name}.csv?pin=${encodeURIComponent(pin)}`}><Download /> CSV</a>
+          <a href={`${API_BASE}/api/admin/export/${name}.csv?pin=${encodeURIComponent(pin)}`}><Download /> CSV</a>
         </Button>
       </CardHeader>
 

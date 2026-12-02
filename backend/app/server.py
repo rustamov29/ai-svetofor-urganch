@@ -15,6 +15,7 @@ from contextlib import asynccontextmanager
 from datetime import date, datetime, timedelta
 
 from fastapi import Body, FastAPI, Header, HTTPException, WebSocket, WebSocketDisconnect
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -399,6 +400,14 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="AI svetofor — Urganch", lifespan=lifespan)
+# Sayt boshqa domenda bo'lsa (masalan Vercel), brauzer API'ga murojaat qila olsin.
+# ALLOWED_ORIGINS="https://ai-svetofor.vercel.app" kabi vergul bilan; bo'sh bo'lsa — hammaga ruxsat.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[o.strip() for o in os.environ.get("ALLOWED_ORIGINS", "*").split(",") if o.strip()] or ["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 # ===================================================================== API

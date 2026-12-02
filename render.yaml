@@ -1,0 +1,13 @@
+# Render Blueprint: backend (API + WebSocket + simulyatsiya). Render → New → Blueprint → shu repo.
+services:
+  - type: web
+    name: ai-svetofor-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/meta
+    envVars:
+      - key: ADMIN_PIN          # Boshqaruv paneli PIN kodi — Render so'raydi
+        sync: false
+      - key: ALLOWED_ORIGINS    # Vercel manzili, masalan https://ai-svetofor.vercel.app ("*" — hammaga)
+        value: "*"

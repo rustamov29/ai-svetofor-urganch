@@ -21,10 +21,13 @@ export type Snapshot = {
   p?: [number, number, number, number][]; kpi: any; life: Life[]; speed: number; fast: boolean; feed?: any[];
 };
 
+/** Bo'sh bo'lsa — backend sayt bilan bir manzilda (noutbukdagi rejim). */
+export const API_BASE = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+
 export async function api<T = any>(path: string, opts: { method?: string; body?: any; pin?: string } = {}): Promise<T> {
   const headers: Record<string, string> = { "Content-Type": "application/json" };
   if (opts.pin) headers["X-Admin-Pin"] = opts.pin;
-  const r = await fetch(path, {
+  const r = await fetch(API_BASE + path, {
     method: opts.method || (opts.body !== undefined ? "POST" : "GET"),
     headers,
     body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
@@ -60,8 +63,8 @@ class Live {
   constructor(public lite: boolean) {}
   start() {
     if (this.ws) return;
-    const proto = location.protocol === "https:" ? "wss" : "ws";
-    const ws = new WebSocket(`${proto}://${location.host}/ws${this.lite ? "?lite=1" : ""}`);
+    const base = API_BASE ? API_BASE.replace(/^http/, "ws") : `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}`;
+    const ws = new WebSocket(`${base}/ws${this.lite ? "?lite=1" : ""}`);
     this.ws = ws;
     ws.onopen = () => { this.connected = true; };
     ws.onmessage = (e) => {

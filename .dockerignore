@@ -1,0 +1,10 @@
+.git
+.venv
+.claude
+**/__pycache__
+backend/data
+frontend/node_modules
+frontend/src
+taqdimot
+brand
+*.md

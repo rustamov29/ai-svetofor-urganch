@@ -86,6 +86,18 @@ set ADMIN_PIN=yangi_pin
 
 ---
 
+## ☁️ Internetga joylash: sayt Vercelda, backend Renderda
+
+Vercel faqat statik saytni beradi, simulyatsiya esa doim ishlab turadigan server va WebSocket talab qiladi. Shuning uchun ikki qism:
+
+1. **Backend — Render** (bepul): [render.com](https://render.com) → GitHub bilan kiring → **New → Blueprint** → shu repo. `render.yaml` hamma narsani sozlaydi; `ADMIN_PIN` ni o'zingiz kiriting. Tayyor bo'lgach manzil chiqadi, masalan `https://ai-svetofor-api.onrender.com`. Shu manzilning o'zida ham to'liq sayt ochiladi.
+2. **Sayt — Vercel**: [vercel.com](https://vercel.com) → **Add New → Project** → shu repo → **Root Directory: `frontend`** → **Environment Variables**: `VITE_API_URL` = Render manzili → **Deploy**. `frontend/vercel.json` qolganini sozlaydi.
+3. Xavfsizlik uchun Renderda `ALLOWED_ORIGINS` ga Vercel manzilini yozing (masalan `https://ai-svetofor.vercel.app`).
+
+Eslatmalar: Renderning bepul serveri 15 daqiqa ishlatilmasa uxlaydi va birinchi ochilishda ~1 daqiqa uyg'onadi — taqdimotdan oldin saytni ochib qo'ying. Server qayta ishga tushganda ma'lumotlar bazasi yangidan yaratiladi (90 kunlik namuna tarix ham).
+
+---
+
 ## 🧠 AI qanday ishlaydi
 
 ```
