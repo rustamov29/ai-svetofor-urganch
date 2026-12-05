@@ -1,0 +1,416 @@
+<title>Aqlli svetofor qanday ishlaydi?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: 1600×900 slayd sahnasi ekranga sig'adigan qilib kattalashtiriladi; pastda boshqaruv paneli. Telefonda sahifalar ketma-ket ochiladi. */
+:root {
+  --bg: #F2F2F0; --card: #FFFFFF; --soft: #E9E9E7; --ink: #111111; --ink2: #1C1C1C; --muted: #5F5F5B;
+  --lime: #D4F25A; --lime-ink: #1A1F00; --orange: #F47A2C; --orange-soft: #FFF1E6; --violet: #6E56F5; --red: #D7353B;
+  --green: #3DD68C; --amber: #F4B740; --rlight: #FF4D4F;
+  --font: "Onest", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; overflow: hidden; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+a { color: inherit; }
+
+/* ---------- sahna ---------- */
+.viewport { position: fixed; inset: 0 0 64px 0; overflow: hidden; }
+.stage { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0;
+  --h1: 104px; --h2: 56px; --lead: 26px; --txt: 21px; --small: 17px; --pad: 52px 64px 44px; }
+.slide { position: absolute; inset: 0; padding: var(--pad); display: flex; flex-direction: column; gap: 24px; background: var(--bg); overflow: hidden; }
+.slide.dark { background: var(--ink); color: #fff; }
+.slide.limebg { background: var(--lime); color: var(--lime-ink); }
+.slide.enter { animation: enter .4s ease both; }
+@keyframes enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* ---------- tipografiya ---------- */
+h1 { margin: 0; font-size: var(--h1); line-height: .98; letter-spacing: -0.04em; font-weight: 700; text-wrap: balance; }
+h2 { margin: 0; font-size: var(--h2); line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; text-wrap: balance; }
+h2 .m, h1 .m { color: #8A8A85; }
+.dark h2 .m, .dark h1 .m { color: #8E8E88; }
+h3 { margin: 0; font-size: calc(var(--txt) + 3px); letter-spacing: -0.02em; font-weight: 700; }
+p { margin: 0; }
+.lead { font-size: var(--lead); line-height: 1.35; }
+.txt { font-size: var(--txt); line-height: 1.42; }
+.small { font-size: var(--small); line-height: 1.4; color: var(--muted); }
+.dark .small { color: #A9A9A3; }
+.pill { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; border-radius: 999px; padding: 7px 15px; font-size: var(--small); font-weight: 600; background: var(--soft); white-space: nowrap; }
+.pill.lime { background: var(--lime); color: var(--lime-ink); }
+.pill.ink { background: var(--ink); color: #fff; }
+.pill.violet { background: var(--violet); color: #fff; }
+.pill.orange { background: var(--orange); color: var(--ink); }
+.dark .pill { background: #2A2A2A; color: #E8E8E4; }
+.dark .pill.lime { background: var(--lime); color: var(--lime-ink); }
+.num { font-variant-numeric: tabular-nums; }
+.hd { display: flex; flex-direction: column; gap: 14px; }
+
+/* ---------- bloklar ---------- */
+.cols { display: grid; gap: 18px; min-height: 0; flex: 1; }
+.card { background: var(--card); border-radius: 28px; padding: 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 0; }
+.card.soft { background: var(--soft); }
+.card.ink { background: var(--ink); color: #fff; }
+.card.lime { background: var(--lime); color: var(--lime-ink); }
+.card.orange { background: var(--orange); color: var(--ink); }
+.card.violet { background: var(--violet); color: #fff; }
+.dark .card { background: #1E1E1E; color: #fff; }
+.ic { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); flex: none; }
+.ic svg { width: 24px; height: 24px; }
+.card.ink .ic, .card.violet .ic { background: rgba(255, 255, 255, .14); }
+.card.lime .ic, .card.orange .ic { background: rgba(0, 0, 0, .1); }
+.big { font-size: 64px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 3px; background: var(--soft); border-radius: 999px; padding: 4px; align-self: flex-start; }
+.seg button { border-radius: 999px; padding: 10px 18px; font-size: var(--small); font-weight: 500; color: #3A3A37; }
+.seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); font-weight: 700; box-shadow: 0 1px 3px rgba(0, 0, 0, .1); }
+.btn { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; padding: 13px 22px; font-size: var(--small); font-weight: 700; background: var(--soft); text-decoration: none; }
+.btn svg { width: 20px; height: 20px; }
+.btn.lime { background: var(--lime); color: var(--lime-ink); }
+.btn.ink { background: var(--ink); color: #fff; }
+.btn.red { background: var(--red); color: #fff; }
+.btn:disabled { opacity: .45; cursor: default; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.sq { flex: 1; min-height: 0; display: grid; place-items: center; }
+canvas { display: block; border-radius: 22px; max-width: 100%; }
+
+/* ---------- boshqaruv paneli ---------- */
+.bar { position: fixed; left: 0; right: 0; bottom: 0; height: 64px; display: flex; align-items: center; gap: 14px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); background: var(--bg); }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; white-space: nowrap; }
+.logo { width: 34px; height: 34px; border-radius: 11px; background: var(--ink); display: grid; place-items: center; flex: none; }
+.logo span { display: flex; flex-direction: column; gap: 3px; }
+.logo i { display: block; width: 6px; height: 6px; border-radius: 50%; }
+.dots { flex: 1; display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.dots button { height: 10px; width: 10px; border-radius: 999px; background: #CFCFCB; transition: width .25s, background .25s; }
+.dots button[aria-current="true"] { width: 34px; background: var(--ink); }
+.navbtn { width: 44px; height: 44px; border-radius: 50%; background: var(--card); display: grid; place-items: center; box-shadow: 0 1px 2px rgba(0, 0, 0, .06); }
+.navbtn svg { width: 20px; height: 20px; }
+.navbtn.lime { background: var(--lime); }
+.count { font-size: 14px; font-weight: 600; color: var(--muted); min-width: 52px; text-align: center; }
+.notes { position: fixed; left: 50%; bottom: 74px; transform: translateX(-50%); width: min(980px, calc(100% - 32px)); background: var(--ink); color: #fff;
+  border-radius: 22px; padding: 16px 20px; font-size: 16px; line-height: 1.5; box-shadow: 0 10px 40px rgba(0, 0, 0, .25); }
+.notes b { color: var(--lime); }
+
+/* ---------- 2: muammo ---------- */
+.callout { position: absolute; left: 50%; top: 18px; transform: translateX(-50%); background: var(--rlight); color: #fff; border-radius: 999px;
+  padding: 10px 18px; font-size: 18px; font-weight: 700; white-space: nowrap; transition: opacity .3s; box-shadow: 0 6px 20px rgba(0, 0, 0, .3); }
+.callout.off { opacity: 0; }
+
+/* ---------- 3: tizim ---------- */
+.flowline { display: grid; grid-template-columns: 1fr 70px 1fr 70px 1fr 70px 1fr; align-items: stretch; }
+.node { background: var(--card); border-radius: 26px; padding: 22px; display: flex; flex-direction: column; gap: 10px; text-align: left; transition: background .25s, transform .25s; }
+.node[aria-pressed="true"] { background: var(--lime); transform: translateY(-6px); }
+.node .k { font-size: 15px; font-weight: 600; color: var(--muted); }
+.node[aria-pressed="true"] .k { color: var(--lime-ink); }
+.node h3 { font-size: 26px; }
+.wire { position: relative; align-self: center; height: 6px; background: #D6D6D2; border-radius: 3px; overflow: hidden; }
+.wire i { position: absolute; top: 0; width: 18px; height: 6px; border-radius: 3px; background: var(--violet); animation: pkt 1.6s linear infinite; }
+.wire i:nth-child(2) { animation-delay: .8s; }
+@keyframes pkt { from { left: -20px; } to { left: 100%; } }
+.detail { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; flex: 1; min-height: 0; }
+
+/* ---------- 4: AI qarori ---------- */
+.qstep { display: grid; grid-template-columns: 42px 1fr; gap: 12px; align-items: start; background: var(--soft); border-radius: 18px; padding: 12px; flex: 1; transition: background .25s; }
+.qstep .ic { width: 42px; height: 42px; background: #fff; }
+.qstep .ic svg { width: 20px; height: 20px; }
+.qstep .t { font-size: 17px; font-weight: 700; }
+.qstep .d { font-size: 16px; line-height: 1.35; margin-top: 2px; }
+.qstep.on { background: var(--lime); color: var(--lime-ink); }
+.qstep.amb.on { background: #FFE3E4; }
+
+/* ---------- 5: suhbat ---------- */
+.feed { display: flex; flex-direction: column; gap: 8px; overflow: hidden; flex: 1; min-height: 0; }
+.msg { background: var(--soft); border-radius: 16px; padding: 10px 14px; font-size: 17px; line-height: 1.4; animation: enter .35s ease both; }
+.msg b { font-weight: 700; }
+.msg.v { box-shadow: inset 4px 0 0 var(--violet); }
+.msg.o { box-shadow: inset 4px 0 0 var(--orange); }
+.msg.r { box-shadow: inset 4px 0 0 var(--red); }
+
+/* ---------- 6: poyga ---------- */
+.track { position: relative; height: 92px; background: #222; border-radius: 22px; overflow: hidden; }
+.track .road { position: absolute; left: 0; right: 0; top: 44px; height: 4px; background: repeating-linear-gradient(90deg, #555 0 18px, transparent 18px 36px); }
+.track .tl { position: absolute; top: 14px; width: 16px; height: 64px; margin-left: -8px; border-radius: 8px; background: #0C0C0C; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.track .tl i { width: 9px; height: 9px; border-radius: 50%; background: #333; }
+.track .amb { position: absolute; top: 31px; margin-left: -26px; width: 52px; height: 30px; border-radius: 8px; background: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 800; color: var(--red); }
+.track .amb::after { content: ""; position: absolute; top: -6px; left: 20px; width: 12px; height: 6px; border-radius: 3px 3px 0 0; background: var(--rlight); animation: siren .5s steps(2) infinite; }
+@keyframes siren { 50% { background: #3B82F6; } }
+.track .fin { position: absolute; right: 18px; top: 18px; bottom: 18px; width: 6px; background: repeating-linear-gradient(0deg, #fff 0 8px, #111 8px 16px); border-radius: 2px; }
+.lane-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.timer { font-size: 34px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+
+/* ---------- 7: natija ---------- */
+.barrow { display: grid; grid-template-columns: 220px 1fr 120px; gap: 16px; align-items: center; }
+.barbox { height: 64px; background: var(--soft); border-radius: 18px; overflow: hidden; }
+.barbox i { display: block; height: 100%; border-radius: 18px; transition: width .7s cubic-bezier(.2, .7, .2, 1); }
+
+/* ---------- 8: mahsulot ---------- */
+.shot { width: 100%; height: 100%; object-fit: contain; object-position: center; border-radius: 16px; background: #fff; display: block; }
+.tabs3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-self: stretch; }
+.tabs3 button { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 19px; padding: 13px 10px; }
+.tabs3 button svg { width: 20px; height: 20px; flex: none; }
+
+/* ---------- 9: biznes ---------- */
+input[type=range] { width: 100%; accent-color: var(--ink); height: 28px; }
+.money { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.money .card { padding: 18px 20px; gap: 4px; }
+.money .v { font-size: 40px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+
+.biglogo { width: 300px; height: 300px; border-radius: 84px; box-shadow: inset 0 0 0 4px var(--lime); }
+.biglogo span { gap: 16px; }
+.biglogo i { width: 56px; height: 56px; }
+
+/* ---------- telefon: sahifalar ketma-ket ---------- */
+body.flow .biglogo { width: 120px; height: 120px; border-radius: 36px; }
+body.flow .biglogo span { gap: 7px; }
+body.flow .biglogo i { width: 22px; height: 22px; }
+body.flow #n-pct { font-size: 52px !important; padding: 8px 16px !important; }
+body.flow { overflow: auto; }
+body.flow .viewport { position: static; overflow: visible; }
+body.flow .stage { position: static; width: auto; height: auto; transform: none !important; display: flex; flex-direction: column; gap: 12px;
+  padding-block: 12px 24px; padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px));
+  --h1: 42px; --h2: 30px; --lead: 18px; --txt: 16px; --small: 14px; --pad: 22px 18px; }
+body.flow .slide { position: relative; inset: auto; border-radius: 28px; gap: 16px; overflow: visible; }
+body.flow .slide[hidden] { display: flex !important; }
+body.flow .cols, body.flow .detail, body.flow .money { grid-template-columns: minmax(0, 1fr) !important; }
+body.flow .flowline { grid-template-columns: minmax(0, 1fr); gap: 0; }
+body.flow .wire { width: 6px; height: 28px; justify-self: center; }
+body.flow .wire i { display: none; }
+body.flow .sq { aspect-ratio: 1 / 1; width: 100%; flex: none; }
+body.flow .bar, body.flow .notes { display: none; }
+body.flow .big { font-size: 44px; }
+body.flow .barrow { grid-template-columns: 1fr; gap: 6px; }
+body.flow .callout { font-size: 13px; white-space: normal; width: 80%; text-align: center; }
+body.flow .shotwrap { height: 220px !important; }
+body.flow .track { height: 80px; }
+@media (prefers-reduced-motion: reduce) { .slide.enter, .msg { animation: none; } .wire i { animation: none; display: none; } }
+</style>
+
+<div class="viewport"><div class="stage" id="stage">
+
+<!-- 1. MUQOVA -->
+<section class="slide dark" id="muqova" data-title="Muqova"
+  data-notes="Assalomu alaykum! Biz — <b>MYST team</b>. Loyihamiz — <b>Aqlli svetofor</b>: Urganch chorrahalari uchun o'zi ko'radigan, o'ylaydigan va qaror qiladigan svetofor. Keyingi sahifalarda butun tizimni jonli ko'rsatamiz.">
+  <div style="display:grid;grid-template-columns:1fr 560px;gap:80px;align-items:center;flex:1" class="cols">
+    <div class="hd" style="gap:26px">
+      <div class="row" style="gap:16px">
+        <span class="logo" style="width:64px;height:64px;border-radius:20px;box-shadow:inset 0 0 0 2px var(--lime)"><span><i style="background:#E5484D;width:10px;height:10px"></i><i style="background:#F4B740;width:10px;height:10px"></i><i style="background:#D4F25A;width:10px;height:10px"></i></span></span>
+        <div><div style="font-size:30px;font-weight:700;letter-spacing:-0.02em">Aqlli svetofor</div><div class="small">Urganch · aqlli chorrahalar</div></div>
+      </div>
+      <span class="pill lime">AKHU Hackathon 2026 · League 2 · Smart City</span>
+      <h1>Svetoforga miya beramiz</h1>
+      <p class="lead" style="color:#C9C9C3;max-width:860px">Urganch chorrahalari mashina, piyoda va tez yordamni ko'rib, o'zi qaror qiladi.</p>
+      <p class="small" style="font-size:20px">MYST team · Inomjon, Ayubxon, Bobur, Dadajon</p>
+    </div>
+    <svg viewBox="0 0 560 560" width="560" height="560" style="max-width:100%;height:auto" aria-label="Uch qatorli ko'chalar to'ri, o'rtada tez yordam uchun yashil koridor"><rect width="560" height="560" rx="40" fill="#1C1C1C"/><g fill="#2C2C2E"><rect y="94" width="560" height="32"/><rect y="264" width="560" height="32"/><rect y="434" width="560" height="32"/><rect x="94" width="32" height="560"/><rect x="264" width="32" height="560"/><rect x="434" width="32" height="560"/></g><g stroke="#5A5A5A" stroke-width="2" stroke-dasharray="8 8"><line y1="110" x2="560" y2="110"/><line y1="280" x2="560" y2="280"/><line y1="450" x2="560" y2="450"/><line x1="110" x2="110" y2="560"/><line x1="450" x2="450" y2="560"/></g><line x1="280" x2="280" y2="560" stroke="#D4F25A" stroke-width="22" opacity=".16"/><line x1="280" x2="280" y2="560" stroke="#D4F25A" stroke-width="5"/><g fill="#3A3A3C"><rect x="92" y="92" width="36" height="36" rx="4"/><rect x="262" y="92" width="36" height="36" rx="4"/><rect x="432" y="92" width="36" height="36" rx="4"/><rect x="92" y="262" width="36" height="36" rx="4"/><rect x="262" y="262" width="36" height="36" rx="4"/><rect x="432" y="262" width="36" height="36" rx="4"/><rect x="92" y="432" width="36" height="36" rx="4"/><rect x="262" y="432" width="36" height="36" rx="4"/><rect x="432" y="432" width="36" height="36" rx="4"/></g><g fill="#7CFF6B"><circle cx="304" cy="86" r="7"/><circle cx="304" cy="256" r="7"/><circle cx="304" cy="426" r="7"/><circle cx="134" cy="86" r="7"/><circle cx="474" cy="426" r="7"/></g><g fill="#FF4D4F"><circle cx="134" cy="256" r="7"/><circle cx="474" cy="86" r="7"/><circle cx="474" cy="256" r="7"/><circle cx="134" cy="426" r="7"/></g><g><rect x="20" y="98" width="22" height="10" rx="3" fill="#E8E8EA"/><rect x="48" y="98" width="22" height="10" rx="3" fill="#FFCC00"/><rect x="150" y="268" width="22" height="10" rx="3" fill="#1E6FD9"/><rect x="178" y="268" width="22" height="10" rx="3" fill="#E8E8EA"/><rect x="206" y="268" width="22" height="10" rx="3" fill="#22C55E"/><rect x="330" y="282" width="22" height="10" rx="3" fill="#9AA4B5"/><rect x="360" y="282" width="22" height="10" rx="3" fill="#FFCC00"/><rect x="500" y="452" width="22" height="10" rx="3" fill="#E8E8EA"/><rect x="96" y="320" width="10" height="22" rx="3" fill="#8FD14F"/><rect x="452" y="160" width="10" height="22" rx="3" fill="#E8E8EA"/><rect x="452" y="190" width="10" height="22" rx="3" fill="#1E6FD9"/></g><g><rect x="270" y="168" width="20" height="38" rx="5" fill="#FBFBF8"/><rect x="276" y="174" width="8" height="8" rx="2" fill="#FF3B3B"/><rect x="270" y="190" width="10" height="5" fill="#FF3B3B"/><rect x="280" y="190" width="10" height="5" fill="#3B7BFF"/></g><g stroke-width="3" stroke-dasharray="4 8" stroke-linecap="round"><line x1="128" y1="110" x2="262" y2="110" stroke="#8F7BFF"/><line x1="432" y1="280" x2="298" y2="280" stroke="#F47A2C"/></g><circle cx="200" cy="110" r="8" fill="#8F7BFF"/><circle cx="370" cy="280" r="8" fill="#F47A2C"/></svg>
+  </div>
+</section>
+
+<!-- 2. MUAMMO -->
+<section class="slide" id="muammo" hidden data-title="Muammo"
+  data-notes="Bugungi svetofor <b>soatga qarab</b> ishlaydi. O'ngda jonli misol: bir tomonda mashinalar navbatda turibdi, bo'sh tomonga esa yashil yonib turibdi. Tez yordam ham navbatda qoladi, keksa odam ulgurmaydi. Toshkentda kameralar bor, lekin svetoforlar hali qo'lda sozlanadi — <b>ko'z bor, miya yo'q</b>.">
+  <div class="hd"><span class="pill">Muammo</span><h2>Svetofor soatga qaraydi, <span class="m">ko'chaga emas</span></h2></div>
+  <div class="cols" style="grid-template-columns:1fr 1.05fr">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+      <div class="card"><span class="ic">%%I_CLOCK%%</span><h3>Bo'sh yo'lga yashil</h3><p class="txt">Kim kutayotganiga qaramay, qat'iy jadval bo'yicha almashadi.</p></div>
+      <div class="card orange"><span class="ic">%%I_AMB%%</span><h3>Tez yordam navbatda</h3><p class="txt">Svetofor 103 mashinasini ko'rmaydi — muhim soniyalar yo'qoladi.</p></div>
+      <div class="card"><span class="ic">%%I_WALK%%</span><h3>Keksa piyoda ulgurmaydi</h3><p class="txt">Yashil vaqti hamma uchun bir xil.</p></div>
+      <div class="card ink"><span class="pill lime">Toshkent · 2026</span><h3>Ko'z bor, miya yo'q</h3><p class="txt" style="color:#D9D9D4">125 chorraha markazga ulangan, lekin svetoforlar hali qo'lda sozlanadi.</p></div>
+    </div>
+    <div class="card" style="padding:18px">
+      <div class="row" style="justify-content:space-between"><h3>Jonli misol: oddiy svetofor</h3><span class="pill num" id="m-tag">almashishga 18 s</span></div>
+      <div class="sq" style="position:relative"><canvas id="cv-m" aria-label="Oddiy svetoforli chorraha: bo'sh tomonga yashil yonadi"></canvas><div class="callout off" id="m-call">Bo'sh yo'lga yashil — 0 ta mashina</div></div>
+      <p class="small">Manbalar: yuz.uz, Kursiv (CODD), spot.uz · animatsiya — tushuntirish uchun model</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. TIZIM -->
+<section class="slide" id="tizim" hidden data-title="Tizim qanday tuzilgan"
+  data-notes="Tizim to'rt qismdan iborat. <b>Kamera</b> ko'radi. Chorraha yonidagi <b>kichik AI kompyuter</b> videodan mashinalarni sanaydi va har soniyada qaror qiladi. <b>Svetofor</b> buyruqni bajaradi. <b>Markaz</b> va sayt hammasini kuzatadi. Muhimi: video chorrahadan chiqmaydi, faqat raqamlar yuboriladi. Har bir blokni bosib ko'rsating.">
+  <div class="hd"><span class="pill violet">Tizim</span><h2>To'rt qism — <span class="m">ko'radi, o'ylaydi, boshqaradi, kuzatadi</span></h2></div>
+  <div class="flowline" role="group" aria-label="Tizim qismlari">
+    <button class="node" data-k="0" aria-pressed="true"><span class="ic">%%I_EYE%%</span><span class="k">1 · Ko'radi</span><h3>Kamera</h3></button>
+    <div class="wire"><i></i><i></i></div>
+    <button class="node" data-k="1" aria-pressed="false"><span class="ic">%%I_CHIP%%</span><span class="k">2 · O'ylaydi</span><h3>AI kompyuter</h3></button>
+    <div class="wire"><i></i><i></i></div>
+    <button class="node" data-k="2" aria-pressed="false"><span class="ic">%%I_LIGHT%%</span><span class="k">3 · Boshqaradi</span><h3>Svetofor</h3></button>
+    <div class="wire"><i></i><i></i></div>
+    <button class="node" data-k="3" aria-pressed="false"><span class="ic">%%I_SCREEN%%</span><span class="k">4 · Kuzatadi</span><h3>Markaz va sayt</h3></button>
+  </div>
+  <div class="detail">
+    <div class="card"><span class="pill lime" id="t-k">1 · Ko'radi</span><h3 id="t-h" style="font-size:34px">Kamera</h3><p class="txt" id="t-p"></p><div class="small" style="margin-top:auto">Masalan:</div><div class="row" id="t-x"></div></div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card ink"><div class="row"><span class="ic">%%I_LOCK%%</span><h3>Video chorrahadan chiqmaydi</h3></div><p class="txt" style="color:#D9D9D4">Markazga faqat raqamlar boradi: «shimoldan 8 ta mashina, 3 ta piyoda». Shaxsiy ma'lumot himoyalangan, internet kam sarflanadi.</p></div>
+      <div class="card soft"><div class="row"><span class="ic" style="background:#fff">%%I_WIFI%%</span><h3>Qo'shnilar bilan gaplashadi</h3></div><p class="txt">Har bir chorraha keyingisiga xabar yuboradi — buni keyingi sahifalarda ko'ramiz.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. AI QAROR -->
+<section class="slide" id="qaror" hidden data-title="AI qanday qaror qiladi"
+  data-notes="Ikki chorrahaga <b>bir xil mashinalar</b> keladi. Chapda oddiy svetofor har 18 soniyada almashadi, o'ngda AI navbatga qaraydi. O'ngdagi to'rt qadam AI har qaror qilganda yonadi. Pastdan oqimni o'zgartiring — <b>tepadagi foiz</b> AI qancha kam kuttirishini ko'rsatadi.">
+  <div class="row" style="justify-content:space-between;align-items:flex-end;gap:20px">
+    <div class="hd"><span class="pill lime">AI qarori · jonli</span><h2>Bir xil mashinalar — <span class="m">ikki xil svetofor</span></h2></div>
+    <div class="row" style="background:var(--ink);color:#fff;border-radius:24px;padding:12px 18px 12px 12px;gap:14px;flex-wrap:nowrap">
+      <div class="num" id="q-pct" style="background:var(--lime);color:var(--lime-ink);border-radius:16px;padding:8px 14px;font-size:40px;font-weight:700;letter-spacing:-0.03em">…</div>
+      <div id="q-pctt" style="font-size:16px;line-height:1.35;color:#D9D9D4;max-width:220px">AI bilan kutish shuncha kam</div>
+    </div>
+  </div>
+  <div class="cols" style="grid-template-columns:1fr 1fr 0.9fr">
+    <div class="card" style="padding:16px">
+      <div class="row" style="justify-content:space-between"><h3>Oddiy svetofor</h3><span class="pill num" id="q-ftag">—</span></div>
+      <div class="sq"><canvas id="cv-qf" aria-label="Oddiy svetoforli chorraha"></canvas></div>
+      <div class="row num small" style="justify-content:space-between"><span>Navbatda: <b id="q-fq">0</b></span><span>O'rtacha kutish: <b id="q-fw">—</b></span></div>
+    </div>
+    <div class="card" style="padding:16px;box-shadow:inset 0 0 0 3px var(--lime)">
+      <div class="row" style="justify-content:space-between"><h3>Aqlli svetofor</h3><span class="pill lime num" id="q-atag">—</span></div>
+      <div class="sq"><canvas id="cv-qa" aria-label="Aqlli svetoforli chorraha"></canvas></div>
+      <div class="row num small" style="justify-content:space-between"><span>Navbatda: <b id="q-aq">0</b></span><span>O'rtacha kutish: <b id="q-aw">—</b></span></div>
+    </div>
+    <div class="card" style="padding:16px;gap:8px">
+      <h3>AI qanday o'ylaydi</h3>
+      <div id="q-steps" style="display:flex;flex-direction:column;gap:8px;flex:1;min-height:0"></div>
+    </div>
+  </div>
+  <div class="row"><span class="small" style="font-weight:600">Mashinalar oqimi</span>
+    <div class="seg" id="q-mode"><button data-m="teng" aria-pressed="false">Teng</button><button data-m="ns" aria-pressed="true">Shimol–janub ko'p</button><button data-m="ew" aria-pressed="false">Sharq–g'arb ko'p</button></div>
+    <span class="small">Yashil · sariq · qizil chiziq — svetofor holati; qizil nuqta — to'xtab turgan mashina</span></div>
+</section>
+
+<!-- 5. SUHBAT -->
+<section class="slide dark" id="suhbat" hidden data-title="Chorrahalar gaplashadi"
+  data-notes="Urganchning 9 ta chorrahasi bir-biri bilan gaplashadi. <b>To'da</b>: oldingi chorraha keyingisiga «senga 8 ta mashina kelyapti» deydi va u yashilni oldindan yoqadi — mashinalar to'xtamay o'tadi. <b>Men to'ldim</b>: tiqilin bo'lgan chorraha qo'shnilariga «menga yubormang» deydi. <b>Tez yordam</b>: butun marshrut oldindan yashilga tayyorlanadi.">
+  <div class="hd"><span class="pill lime">Kameralar suhbati</span><h2>Chorrahalar <span class="m">bir-biri bilan gaplashadi</span></h2></div>
+  <div class="cols" style="grid-template-columns:600px 1fr;gap:24px">
+    <div class="sq" style="place-items:start"><canvas id="cv-g" aria-label="Urganchning 9 ta chorrahasi sxemasi"></canvas></div>
+    <div style="display:flex;flex-direction:column;gap:14px;min-height:0">
+      <div class="row">
+        <button class="btn lime" data-g="platoon">%%I_CARS%%To'da yuborish</button>
+        <button class="btn" data-g="full" style="background:var(--orange);color:var(--ink)">%%I_STOP%%Men to'ldim</button>
+        <button class="btn red" data-g="amb">%%I_AMB%%Tez yordam</button>
+      </div>
+      <div class="card" style="flex:1;min-height:0;gap:10px;background:#1E1E1E">
+        <div class="row" style="justify-content:space-between"><h3>Xabarlar lentasi</h3><span class="small" id="g-state">tugmani bosing</span></div>
+        <div class="feed" id="g-feed"><div class="msg" style="background:#262626">Har bir chorraha kamera orqali ko'radi va qo'shnisiga xabar yuboradi. Yuqoridagi tugmalardan birini bosing.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. INSON -->
+<section class="slide" id="inson" hidden data-title="Har bir inson uchun"
+  data-notes="Tez yordam poygasini boshlang. Tepada oddiy svetoforlar: tez yordam qizilda to'xtaydi. Pastda AI: chiroqlar oldindan yashilga o'tadi. Simulyatsiyamizda tez yordam <b>43% tezroq</b> yetib bordi. AI piyodalarni ham ko'radi: keksa odam ulgurmasa svetofor kutadi.">
+  <div class="hd"><span class="pill orange">Har bir inson uchun</span><h2>Tez yordamga yo'l, <span class="m">piyodaga vaqt</span></h2></div>
+  <div class="cols" style="grid-template-columns:1.35fr 1fr">
+    <div class="card" style="gap:14px">
+      <div class="row" style="justify-content:space-between"><h3>Tez yordam poygasi · 4 ta chorraha</h3><button class="btn red" id="r-go">%%I_PLAY%%Poygani boshlash</button></div>
+      <div class="lane-h"><span class="txt" style="font-weight:600">Oddiy svetofor</span><span class="timer" id="r-ft">0,0 s</span></div>
+      <div class="track" id="r-fix"><div class="road"></div><div class="fin"></div></div>
+      <div class="lane-h"><span class="txt" style="font-weight:600">Aqlli svetofor <span class="small">— chiroqlar oldindan yashil</span></span><span class="timer" id="r-at" style="color:#3a7d0a">0,0 s</span></div>
+      <div class="track" id="r-ai"><div class="road"></div><div class="fin"></div></div>
+      <p class="txt" id="r-res" style="font-weight:600">Simulyatsiyada o'lchangan: oddiy svetofor bilan 63 s, AI bilan 36 s — <span style="background:var(--lime);padding:2px 8px;border-radius:8px">43% tezroq</span></p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card ink"><div class="row"><span class="ic">%%I_WALK%%</span><h3>Sekin piyodani kutadi</h3></div><p class="txt" style="color:#D9D9D4">Keksa odam, bola yoki aravachadagi kishi o'tib ulgurmasa — mashinalarga yashil <b style="color:var(--lime)">12 s gacha</b> kechiktiriladi.</p></div>
+      <div class="card violet"><div class="row"><span class="ic">%%I_USERS%%</span><h3>Hammaga piyoda yo'li</h3></div><p class="txt">10 va undan ko'p piyoda kutsa, hamma mashina to'xtaydi — piyoda istalgan tomonga, diagonal ham o'tadi.</p></div>
+      <div class="card soft"><div class="row"><span class="ic" style="background:#fff">%%I_RAIN%%</span><h3>Yomg'ir va qor</h3></div><p class="txt">Sariq va umumiy qizil oraliq 1 s ga uzayadi, piyodaga ko'proq vaqt.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. NATIJA -->
+<section class="slide" id="natija" hidden data-title="Natija"
+  data-notes="Bir xil oqimni oddiy svetofor va AI bilan o'ynatib o'lchadik. Stsenariyni bosing: ertalab kechikish <b>42%</b> kam, tushlikda <b>48%</b>, yomg'irda 22%, eng og'ir kechki tirbandlikda ham 19%. Tez yordam 43% tezroq. Bular simulyatsiya natijalari — keyingi qadam haqiqiy chorrahada pilot.">
+  <div class="hd"><span class="pill lime">O'lchangan natija</span><h2>Yo'lda yo'qotiladigan vaqt <span class="m">19–48% kam</span></h2></div>
+  <div class="seg" id="n-seg"></div>
+  <div class="card" style="flex:1;justify-content:center;gap:26px;padding:34px 40px">
+    <div class="row" style="justify-content:space-between;align-items:flex-end">
+      <div><div class="small" id="n-cap">Ertalabki cho'qqi · 08:00</div><div class="txt" id="n-desc" style="max-width:820px;margin-top:6px"></div></div>
+      <div class="big" id="n-pct" style="font-size:110px;background:var(--lime);color:var(--lime-ink);border-radius:30px;padding:10px 26px">−42%</div>
+    </div>
+    <div class="barrow"><span class="txt" style="font-weight:600">Oddiy svetofor</span><div class="barbox"><i id="n-bf" style="background:#B9B9B4;width:0"></i></div><span class="timer num" id="n-vf">—</span></div>
+    <div class="barrow"><span class="txt" style="font-weight:600">Aqlli svetofor</span><div class="barbox"><i id="n-ba" style="background:var(--lime);width:0"></i></div><span class="timer num" id="n-va">—</span></div>
+    <p class="small">Yo'qotilgan vaqt (kechikish) — mashina qizil chiroq va navbat sabab yo'lda ortiqcha o'tkazgan vaqt. Bir xil oqim oddiy svetofor (qat'iy 35/25 s) va AI bilan simulyatsiyada o'lchandi.</p>
+  </div>
+</section>
+
+<!-- 8. MAHSULOT -->
+<section class="slide" id="mahsulot" hidden data-title="Ishlaydigan sayt"
+  data-notes="Bu shunchaki g'oya emas — <b>ishlaydigan sayt</b>. Monitoringda Urganchning 9 ta haqiqiy chorrahasi va har bir qaror sababi. Simulyatsiyada stsenariylar va QR orqali o'yin. Tahlilda kunlik hisobot va ertangi oqim prognozi — <b>91,5% aniqlik</b>.">
+  <div class="hd"><span class="pill">Mahsulot</span><h2>Ishlaydigan sayt — <span class="m">bitta noutbukda</span></h2></div>
+  <div class="cols" style="grid-template-columns:1.75fr 1fr">
+    <div class="card shotwrap" style="padding:8px;background:#fff"><img class="shot" id="p-img" alt="Saytning Monitoring sahifasi" src="%%IMG_monitoring%%"></div>
+    <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div class="seg tabs3" id="p-seg" role="group" aria-label="Sayt bo'limlari"><button data-p="0" aria-pressed="true">%%I_MAP%%Monitoring</button><button data-p="1" aria-pressed="false">%%I_PLAY%%Simulyatsiya</button><button data-p="2" aria-pressed="false">%%I_CHART%%Tahlil</button></div>
+      <div class="card" style="flex:1"><h3 id="p-h" style="font-size:30px"></h3><p class="txt" id="p-p"></p><div id="p-k" class="row" style="margin-top:auto"></div>
+        <a class="btn ink" id="p-open" href="http://localhost:8000/" target="_blank" rel="noopener" style="align-self:flex-start">Saytda ochish ↗</a></div>
+      <div class="card ink" style="padding:18px 22px"><p class="small" style="color:#C9C9C3">Python · FastAPI · SQLite · React · OpenStreetMap. Telefonlar internet orqali QR bilan ulanadi.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. BIZNES -->
+<section class="slide" id="biznes" hidden data-title="Joriy etish va pul"
+  data-notes="Pilotni <b>Xalq bank chorrahasida</b> boshlaymiz — u yerda allaqachon 4 ta kamera bor. Keyin harakatni boshqarish markazi tizimiga modul, so'ng viloyatlar. Slayderni suring: <b>25 ta chorrahadan</b> loyiha o'zini oqlaydi, 100 tasida yiliga qariyb 1 milliard so'm foyda. Shahar esa har chorrahada to'lovdan 3 baravar ko'p vaqt tejaydi.">
+  <div class="hd"><span class="pill lime">Joriy etish va pul</span><h2>Urganch pilotidan <span class="m">butun respublikaga</span></h2></div>
+  <div class="cols" style="grid-template-columns:1fr 1.15fr">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card"><div class="row"><span class="pill ink">01 · Pilot</span><span class="small">1 oy</span></div><h3>Xalq bank chorrahasi, Urganch</h3><p class="txt">U yerda allaqachon 4 ta kamera bor. Bir oy «oldin va keyin» o'lchanadi.</p></div>
+      <div class="card"><div class="row"><span class="pill ink">02 · Modul</span></div><h3>Harakatni boshqarish markaziga</h3><p class="txt">Raqobatlashmaymiz — mavjud tizimga AI qo'shamiz.</p></div>
+      <div class="card lime"><div class="row"><span class="pill ink">03 · Viloyatlar</span></div><h3>Har chorraha uchun oylik obuna</h3><p class="txt">Mijoz — hokimiyat va harakatni boshqarish markazi.</p></div>
+    </div>
+    <div class="card" style="gap:14px">
+      <div class="row" style="justify-content:space-between"><h3>Chorrahalar soni</h3><span class="big" id="b-n" style="font-size:52px">25</span></div>
+      <input type="range" id="b-range" min="1" max="300" value="25" aria-label="Chorrahalar soni">
+      <div class="money">
+        <div class="card soft"><span class="small">Daromad / yil</span><span class="v" id="b-rev">—</span><span class="small">1,5 mln so'm × oy × chorraha</span></div>
+        <div class="card soft"><span class="small">Xarajat / yil</span><span class="v" id="b-cost">—</span><span class="small" id="b-team">4 kishilik jamoa, server</span></div>
+        <div class="card ink" id="b-pcard"><span class="small" style="color:#C9C9C3">Sof foyda / yil</span><span class="v" id="b-prof">—</span><span class="small" id="b-pnote" style="color:#C9C9C3"></span></div>
+        <div class="card lime"><span class="small" style="color:var(--lime-ink)">Shaharga foyda / yil</span><span class="v" id="b-city">—</span><span class="small" style="color:var(--lime-ink)">tejalgan vaqt qiymati</span></div>
+      </div>
+      <p class="small">Taxminiy hisob, so'mda. Uskuna har chorrahaga bir martalik ~8 mln, 6 oyda o'zini qoplaydi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10. DEMO -->
+<section class="slide limebg" id="demo" hidden data-title="Jonli demo"
+  data-notes="Endi zal o'zi sinab ko'radi. <b>Saytni ochish</b> tugmasini bosing — Simulyatsiya sahifasida QR kod bor. Telefoningiz bilan skanerlang, ismingizni yozing, mashina yoki tez yordamni tanlang. Mashinangiz katta ekranda paydo bo'ladi.">
+  <div class="hd"><span class="pill ink">Jonli demo</span><h1>Endi o'zingiz <br>sinab ko'ring</h1></div>
+  <div class="cols" style="grid-template-columns:repeat(3,1fr);flex:none">
+    <div class="card" style="background:rgba(255,255,255,.55)"><span class="big" style="font-size:54px">01</span><h3>QR kodni skanerlang</h3><p class="txt">Telefon kamerasi bilan — istalgan internet bilan ishlaydi</p></div>
+    <div class="card" style="background:rgba(255,255,255,.55)"><span class="big" style="font-size:54px">02</span><h3>Ism va transportni tanlang</h3><p class="txt">Oddiy mashina yoki 103 tez yordam</p></div>
+    <div class="card" style="background:rgba(255,255,255,.55)"><span class="big" style="font-size:54px">03</span><h3>Mashinangiz katta ekranda</h3><p class="txt">Manzilda AI qancha vaqt tejaganini ko'rasiz</p></div>
+  </div>
+  <div class="row" style="margin-top:auto"><a class="btn ink" href="http://localhost:8000/simulyatsiya" target="_blank" rel="noopener" style="font-size:22px;padding:18px 28px">%%I_PLAY%%Saytni ochish — Simulyatsiya</a><span class="txt">QR kod saytning Simulyatsiya sahifasida</span></div>
+</section>
+
+<!-- 11. RAHMAT -->
+<section class="slide dark" id="rahmat" hidden data-title="Rahmat"
+  data-notes="Rahmat! Savollaringizga javob beramiz.">
+  <div style="grid-template-columns:300px 1fr;align-items:center;gap:80px" class="cols">
+    <span class="logo biglogo"><span><i style="background:#E5484D"></i><i style="background:#F4B740"></i><i style="background:#D4F25A"></i></span></span>
+    <div class="hd" style="gap:24px"><span class="pill lime">Aqlli svetofor · Urganch</span><h1>Rahmat!</h1><p class="lead" style="color:#C9C9C3">Savollaringizga javob beramiz.</p><p class="small" style="font-size:22px">MYST team · Inomjon, Ayubxon, Bobur, Dadajon</p></div>
+  </div>
+</section>
+
+</div></div>
+
+<div class="notes" id="notes" hidden></div>
+<nav class="bar" aria-label="Sahifalar">
+  <div class="brand"><span class="logo"><span><i style="background:#E5484D"></i><i style="background:#F4B740"></i><i style="background:#D4F25A"></i></span></span><span>Aqlli svetofor · Urganch</span></div>
+  <div class="dots" id="dots"></div>
+  <span class="count num" id="count">1 / 11</span>
+  <button class="navbtn" id="noteBtn" aria-label="Spiker matni (N)" title="Spiker matni (N)">%%I_NOTE%%</button>
+  <button class="navbtn" id="fsBtn" aria-label="To'liq ekran (F)" title="To'liq ekran (F)">%%I_FULL%%</button>
+  <button class="navbtn" id="prev" aria-label="Oldingi sahifa">%%I_LEFT%%</button>
+  <button class="navbtn lime" id="next" aria-label="Keyingi sahifa">%%I_RIGHT%%</button>
+</nav>
+
+<script>
+%%SCRIPT%%
+</script>

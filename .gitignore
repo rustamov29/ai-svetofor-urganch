@@ -10,3 +10,14 @@ taqdimot/_blob/
 taqdimot/preview.html
 .DS_Store
 Thumbs.db
+
+# YOLO (kompyuter ko'rishi): natijalar, model fayllari, videolar va o'qitish ma'lumotlari
+runs/
+*.pt
+*.onnx
+*.engine
+datasets/
+*.mp4
+*.avi
+*.mov
+/*.jpg
